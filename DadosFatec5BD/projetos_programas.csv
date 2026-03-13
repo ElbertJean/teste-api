@@ -1,0 +1,101 @@
+id,codigo_projeto,nome_projeto,programa_id,responsavel,data_inicio,status
+1,PRJ0001,Projeto Eletrônico 1,9,Rafael Alves,2025-01-20,Em testes
+2,PRJ0002,Projeto Eletrônico 2,4,Juliana Costa,2026-01-14,Em desenvolvimento
+3,PRJ0003,Projeto Eletrônico 3,2,Rafael Alves,2025-02-21,Em desenvolvimento
+4,PRJ0004,Projeto Eletrônico 4,1,Carlos Mendes,2024-11-13,Planejamento
+5,PRJ0005,Projeto Eletrônico 5,10,Ana Silva,2025-01-21,Em desenvolvimento
+6,PRJ0006,Projeto Eletrônico 6,1,Juliana Costa,2024-11-15,Concluído
+7,PRJ0007,Projeto Eletrônico 7,2,Carlos Mendes,2025-01-10,Em testes
+8,PRJ0008,Projeto Eletrônico 8,4,Juliana Costa,2025-02-15,Em testes
+9,PRJ0009,Projeto Eletrônico 9,2,Rafael Alves,2025-10-08,Em testes
+10,PRJ0010,Projeto Eletrônico 10,4,Rafael Alves,2025-08-28,Em desenvolvimento
+11,PRJ0011,Projeto Eletrônico 11,9,Juliana Costa,2025-03-22,Planejamento
+12,PRJ0012,Projeto Eletrônico 12,10,Carlos Mendes,2025-11-17,Em testes
+13,PRJ0013,Projeto Eletrônico 13,9,Juliana Costa,2025-03-13,Concluído
+14,PRJ0014,Projeto Eletrônico 14,3,Rafael Alves,2026-01-04,Em desenvolvimento
+15,PRJ0015,Projeto Eletrônico 15,10,Carlos Mendes,2025-06-05,Em testes
+16,PRJ0016,Projeto Eletrônico 16,3,Rafael Alves,2025-08-26,Em desenvolvimento
+17,PRJ0017,Projeto Eletrônico 17,3,Carlos Mendes,2024-11-25,Em desenvolvimento
+18,PRJ0018,Projeto Eletrônico 18,2,Mariana Rocha,2025-11-18,Em testes
+19,PRJ0019,Projeto Eletrônico 19,7,Carlos Mendes,2025-02-01,Em desenvolvimento
+20,PRJ0020,Projeto Eletrônico 20,9,Mariana Rocha,2025-08-06,Em desenvolvimento
+21,PRJ0021,Projeto Eletrônico 21,9,Mariana Rocha,2025-03-05,Em desenvolvimento
+22,PRJ0022,Projeto Eletrônico 22,1,Carlos Mendes,2025-09-18,Concluído
+23,PRJ0023,Projeto Eletrônico 23,1,Rafael Alves,2025-02-14,Em desenvolvimento
+24,PRJ0024,Projeto Eletrônico 24,6,Carlos Mendes,2024-11-04,Concluído
+25,PRJ0025,Projeto Eletrônico 25,5,Mariana Rocha,2024-12-12,Planejamento
+26,PRJ0026,Projeto Eletrônico 26,3,Juliana Costa,2025-02-23,Concluído
+27,PRJ0027,Projeto Eletrônico 27,8,Ana Silva,2025-06-02,Em desenvolvimento
+28,PRJ0028,Projeto Eletrônico 28,9,Rafael Alves,2025-02-06,Em desenvolvimento
+29,PRJ0029,Projeto Eletrônico 29,8,Rafael Alves,2025-09-19,Concluído
+30,PRJ0030,Projeto Eletrônico 30,1,Rafael Alves,2025-11-14,Concluído
+31,PRJ0031,Projeto Eletrônico 31,3,Carlos Mendes,2025-08-09,Em testes
+32,PRJ0032,Projeto Eletrônico 32,3,Ana Silva,2025-06-13,Em desenvolvimento
+33,PRJ0033,Projeto Eletrônico 33,5,Juliana Costa,2025-04-24,Planejamento
+34,PRJ0034,Projeto Eletrônico 34,6,Rafael Alves,2025-05-29,Em desenvolvimento
+35,PRJ0035,Projeto Eletrônico 35,7,Carlos Mendes,2025-10-02,Concluído
+36,PRJ0036,Projeto Eletrônico 36,8,Rafael Alves,2025-05-08,Em testes
+37,PRJ0037,Projeto Eletrônico 37,10,Ana Silva,2025-10-14,Planejamento
+38,PRJ0038,Projeto Eletrônico 38,2,Rafael Alves,2024-10-26,Em testes
+39,PRJ0039,Projeto Eletrônico 39,5,Ana Silva,2025-10-08,Em testes
+40,PRJ0040,Projeto Eletrônico 40,4,Carlos Mendes,2025-11-10,Planejamento
+41,PRJ0041,Projeto Eletrônico 41,8,Carlos Mendes,2025-09-08,Concluído
+42,PRJ0042,Projeto Eletrônico 42,5,Juliana Costa,2025-03-16,Em desenvolvimento
+43,PRJ0043,Projeto Eletrônico 43,8,Rafael Alves,2025-08-01,Planejamento
+44,PRJ0044,Projeto Eletrônico 44,3,Carlos Mendes,2025-05-09,Planejamento
+45,PRJ0045,Projeto Eletrônico 45,3,Juliana Costa,2025-03-28,Em desenvolvimento
+46,PRJ0046,Projeto Eletrônico 46,5,Rafael Alves,2025-07-18,Em testes
+47,PRJ0047,Projeto Eletrônico 47,5,Juliana Costa,2025-07-26,Em desenvolvimento
+48,PRJ0048,Projeto Eletrônico 48,4,Carlos Mendes,2025-03-09,Planejamento
+49,PRJ0049,Projeto Eletrônico 49,5,Ana Silva,2024-10-29,Em desenvolvimento
+50,PRJ0050,Projeto Eletrônico 50,5,Juliana Costa,2025-08-23,Em testes
+51,PRJ0051,Projeto Eletrônico 51,5,Mariana Rocha,2025-02-28,Planejamento
+52,PRJ0052,Projeto Eletrônico 52,2,Carlos Mendes,2025-01-28,Concluído
+53,PRJ0053,Projeto Eletrônico 53,10,Ana Silva,2024-11-05,Em desenvolvimento
+54,PRJ0054,Projeto Eletrônico 54,3,Mariana Rocha,2024-11-01,Planejamento
+55,PRJ0055,Projeto Eletrônico 55,4,Juliana Costa,2025-08-15,Concluído
+56,PRJ0056,Projeto Eletrônico 56,4,Juliana Costa,2025-11-03,Planejamento
+57,PRJ0057,Projeto Eletrônico 57,4,Rafael Alves,2024-12-28,Em desenvolvimento
+58,PRJ0058,Projeto Eletrônico 58,7,Juliana Costa,2025-03-30,Concluído
+59,PRJ0059,Projeto Eletrônico 59,5,Juliana Costa,2024-11-27,Planejamento
+60,PRJ0060,Projeto Eletrônico 60,2,Ana Silva,2025-12-22,Em desenvolvimento
+61,PRJ0061,Projeto Eletrônico 61,7,Carlos Mendes,2025-07-09,Em testes
+62,PRJ0062,Projeto Eletrônico 62,7,Carlos Mendes,2025-06-14,Planejamento
+63,PRJ0063,Projeto Eletrônico 63,5,Ana Silva,2026-01-19,Em testes
+64,PRJ0064,Projeto Eletrônico 64,1,Carlos Mendes,2025-06-19,Em testes
+65,PRJ0065,Projeto Eletrônico 65,8,Juliana Costa,2026-02-01,Concluído
+66,PRJ0066,Projeto Eletrônico 66,9,Ana Silva,2026-01-18,Em testes
+67,PRJ0067,Projeto Eletrônico 67,10,Carlos Mendes,2025-03-07,Em desenvolvimento
+68,PRJ0068,Projeto Eletrônico 68,5,Rafael Alves,2024-12-19,Concluído
+69,PRJ0069,Projeto Eletrônico 69,7,Ana Silva,2024-11-03,Em desenvolvimento
+70,PRJ0070,Projeto Eletrônico 70,10,Carlos Mendes,2025-03-06,Concluído
+71,PRJ0071,Projeto Eletrônico 71,6,Ana Silva,2025-01-26,Em testes
+72,PRJ0072,Projeto Eletrônico 72,10,Mariana Rocha,2025-05-26,Concluído
+73,PRJ0073,Projeto Eletrônico 73,9,Rafael Alves,2026-02-03,Concluído
+74,PRJ0074,Projeto Eletrônico 74,6,Mariana Rocha,2025-05-22,Em testes
+75,PRJ0075,Projeto Eletrônico 75,7,Mariana Rocha,2025-01-24,Planejamento
+76,PRJ0076,Projeto Eletrônico 76,7,Ana Silva,2025-01-11,Em desenvolvimento
+77,PRJ0077,Projeto Eletrônico 77,8,Rafael Alves,2025-06-19,Concluído
+78,PRJ0078,Projeto Eletrônico 78,10,Carlos Mendes,2025-04-03,Em desenvolvimento
+79,PRJ0079,Projeto Eletrônico 79,2,Mariana Rocha,2025-02-16,Planejamento
+80,PRJ0080,Projeto Eletrônico 80,10,Mariana Rocha,2025-07-09,Concluído
+81,PRJ0081,Projeto Eletrônico 81,10,Mariana Rocha,2025-10-28,Em desenvolvimento
+82,PRJ0082,Projeto Eletrônico 82,7,Ana Silva,2025-10-26,Concluído
+83,PRJ0083,Projeto Eletrônico 83,5,Mariana Rocha,2024-11-07,Concluído
+84,PRJ0084,Projeto Eletrônico 84,4,Mariana Rocha,2025-01-29,Em testes
+85,PRJ0085,Projeto Eletrônico 85,5,Mariana Rocha,2026-01-16,Em testes
+86,PRJ0086,Projeto Eletrônico 86,2,Juliana Costa,2025-11-16,Em desenvolvimento
+87,PRJ0087,Projeto Eletrônico 87,2,Ana Silva,2026-01-14,Planejamento
+88,PRJ0088,Projeto Eletrônico 88,1,Ana Silva,2025-12-04,Em desenvolvimento
+89,PRJ0089,Projeto Eletrônico 89,7,Juliana Costa,2025-05-14,Concluído
+90,PRJ0090,Projeto Eletrônico 90,2,Juliana Costa,2024-11-23,Planejamento
+91,PRJ0091,Projeto Eletrônico 91,10,Carlos Mendes,2025-06-01,Planejamento
+92,PRJ0092,Projeto Eletrônico 92,2,Ana Silva,2025-11-24,Concluído
+93,PRJ0093,Projeto Eletrônico 93,10,Ana Silva,2025-09-22,Concluído
+94,PRJ0094,Projeto Eletrônico 94,6,Rafael Alves,2025-09-08,Concluído
+95,PRJ0095,Projeto Eletrônico 95,9,Juliana Costa,2025-06-17,Em testes
+96,PRJ0096,Projeto Eletrônico 96,1,Carlos Mendes,2024-12-28,Em desenvolvimento
+97,PRJ0097,Projeto Eletrônico 97,8,Ana Silva,2025-11-25,Planejamento
+98,PRJ0098,Projeto Eletrônico 98,8,Mariana Rocha,2024-12-07,Concluído
+99,PRJ0099,Projeto Eletrônico 99,1,Carlos Mendes,2025-09-15,Concluído
+100,PRJ0100,Projeto Eletrônico 100,10,Ana Silva,2025-03-16,Planejamento

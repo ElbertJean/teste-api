@@ -1,0 +1,101 @@
+id,numero_solicitacao,data_solicitacao,solicitante,departamento,centro_custo,descricao_item,quantidade,valor_unitario,valor_total,fornecedor,data_necessidade,status,prioridade
+1,SC0001,2026-02-16,Felipe Rocha,Compras,CC2001,HD SSD 1TB,10,13239.77,132397.7,Global Suprimentos,2026-03-08,Aberta,Baixa
+2,SC0002,2025-10-07,Mariana Souza,RH,CC4001,Switch 24 portas,13,4670.45,60715.85,OfficeMax Solutions,2025-10-27,Atendida,Média
+3,SC0003,2025-12-28,Felipe Rocha,Financeiro,CC2001,Impressora,5,3933.6,19668.0,InfoTech Brasil,2025-12-29,Aprovada,Urgente
+4,SC0004,2025-12-20,Ana Costa,Financeiro,CC3001,Notebook,15,4736.26,71043.9,TechDistribuidora Ltda,2026-01-16,Atendida,Alta
+5,SC0005,2025-10-07,João Pereira,Logística,CC4001,Switch 24 portas,1,2151.61,2151.61,TechDistribuidora Ltda,2025-10-17,Cancelada,Média
+6,SC0006,2025-11-22,Mariana Souza,Manutenção,CC1002,Mouse,7,2114.01,14798.07,OfficeMax Solutions,2025-12-10,Em aprovação,Baixa
+7,SC0007,2025-11-10,João Pereira,Produção,CC3001,Licença de Software,14,5158.34,72216.76,Industrial Parts Co.,2025-11-22,Cancelada,Alta
+8,SC0008,2025-12-21,Carlos Silva,TI,CC1002,Mouse,8,644.64,5157.12,Industrial Parts Co.,2026-01-06,Aprovada,Baixa
+9,SC0009,2026-02-25,Ana Costa,Compras,CC4001,HD SSD 1TB,9,14188.54,127696.86,InfoTech Brasil,2026-03-07,Rejeitada,Baixa
+10,SC0010,2025-12-26,Bruno Carvalho,Logística,CC4001,Licença de Software,18,4249.69,76494.42,InfoTech Brasil,2026-01-11,Cancelada,Urgente
+11,SC0011,2026-01-06,Ana Costa,Financeiro,CC4001,Impressora,9,3767.66,33908.94,InfoTech Brasil,2026-01-16,Em aprovação,Urgente
+12,SC0012,2025-11-21,Mariana Souza,Financeiro,CC1002,HD SSD 1TB,20,13022.75,260455.0,TechDistribuidora Ltda,2025-11-28,Aprovada,Urgente
+13,SC0013,2025-12-09,Fernanda Gomes,Compras,CC4001,Cadeira Ergonômica,5,10229.58,51147.9,OfficeMax Solutions,2025-12-21,Aprovada,Média
+14,SC0014,2025-09-18,Juliana Martins,Compras,CC4001,Servidor,1,12964.2,12964.2,Global Suprimentos,2025-10-18,Rejeitada,Urgente
+15,SC0015,2025-11-16,Juliana Martins,Compras,CC4001,Servidor,11,12009.72,132106.92,Global Suprimentos,2025-12-05,Em aprovação,Alta
+16,SC0016,2026-02-04,Fernanda Gomes,Logística,CC1002,Servidor,17,2553.99,43417.83,OfficeMax Solutions,2026-02-16,Em aprovação,Urgente
+17,SC0017,2026-02-18,Ana Costa,TI,CC2001,Cadeira Ergonômica,18,14741.4,265345.2,Global Suprimentos,2026-02-26,Aprovada,Alta
+18,SC0018,2025-09-07,Ana Costa,Produção,CC1001,Licença de Software,19,14298.06,271663.14,TechDistribuidora Ltda,2025-09-18,Rejeitada,Alta
+19,SC0019,2025-10-16,Fernanda Gomes,Produção,CC1001,Switch 24 portas,2,11840.21,23680.42,Industrial Parts Co.,2025-10-24,Cancelada,Alta
+20,SC0020,2026-01-28,João Pereira,TI,CC4001,Switch 24 portas,19,10190.81,193625.39,TechDistribuidora Ltda,2026-01-30,Atendida,Média
+21,SC0021,2026-02-07,Ricardo Alves,Financeiro,CC3001,HD SSD 1TB,7,3785.38,26497.66,OfficeMax Solutions,2026-02-19,Aberta,Baixa
+22,SC0022,2026-01-09,Ricardo Alves,TI,CC1001,Teclado,1,2640.93,2640.93,TechDistribuidora Ltda,2026-01-19,Cancelada,Urgente
+23,SC0023,2025-11-02,Fernanda Gomes,Logística,CC2001,Teclado,3,2731.95,8195.85,Industrial Parts Co.,2025-11-16,Cancelada,Alta
+24,SC0024,2026-01-03,João Pereira,TI,CC4001,Notebook,14,11311.01,158354.14,Industrial Parts Co.,2026-01-10,Aberta,Alta
+25,SC0025,2026-01-01,Bruno Carvalho,RH,CC3001,Impressora,4,13411.87,53647.48,InfoTech Brasil,2026-01-20,Aprovada,Média
+26,SC0026,2025-12-19,Ana Costa,RH,CC3001,Cadeira Ergonômica,6,5918.8,35512.8,Industrial Parts Co.,2025-12-25,Aprovada,Urgente
+27,SC0027,2025-11-21,Juliana Martins,Financeiro,CC2001,Impressora,13,5156.15,67029.95,InfoTech Brasil,2025-11-25,Aberta,Alta
+28,SC0028,2025-10-31,Fernanda Gomes,TI,CC1001,Notebook,12,10846.84,130162.08,Industrial Parts Co.,2025-11-16,Atendida,Urgente
+29,SC0029,2026-02-11,Ana Costa,Compras,CC3001,Notebook,4,10979.31,43917.24,Industrial Parts Co.,2026-03-07,Em aprovação,Média
+30,SC0030,2025-12-05,Ana Costa,TI,CC3001,Servidor,15,6348.15,95222.25,TechDistribuidora Ltda,2026-01-03,Atendida,Média
+31,SC0031,2025-09-18,João Pereira,Financeiro,CC2001,Licença de Software,17,12391.36,210653.12,InfoTech Brasil,2025-09-24,Aprovada,Alta
+32,SC0032,2026-02-23,Juliana Martins,Compras,CC2001,HD SSD 1TB,12,3375.51,40506.12,InfoTech Brasil,2026-03-15,Cancelada,Baixa
+33,SC0033,2026-01-06,João Pereira,RH,CC1001,Mouse,18,2501.66,45029.88,Global Suprimentos,2026-01-16,Atendida,Média
+34,SC0034,2025-09-07,Fernanda Gomes,Logística,CC1002,"Monitor 24""",20,4072.84,81456.8,InfoTech Brasil,2025-09-14,Aberta,Baixa
+35,SC0035,2026-03-02,Carlos Silva,Logística,CC4001,Cadeira Ergonômica,11,8267.85,90946.35,OfficeMax Solutions,2026-03-26,Atendida,Média
+36,SC0036,2025-11-26,Mariana Souza,Compras,CC3001,Teclado,8,1171.94,9375.52,Industrial Parts Co.,2025-12-26,Aberta,Alta
+37,SC0037,2025-10-28,Juliana Martins,Compras,CC1002,"Monitor 24""",1,1378.26,1378.26,InfoTech Brasil,2025-11-23,Cancelada,Alta
+38,SC0038,2025-09-30,Patrícia Lima,RH,CC1002,Impressora,9,2715.17,24436.53,TechDistribuidora Ltda,2025-10-15,Aberta,Média
+39,SC0039,2025-12-21,Bruno Carvalho,Logística,CC2001,"Monitor 24""",6,9768.75,58612.5,Industrial Parts Co.,2025-12-29,Atendida,Baixa
+40,SC0040,2026-01-03,Ana Costa,Manutenção,CC4001,Teclado,10,5068.75,50687.5,OfficeMax Solutions,2026-01-14,Rejeitada,Urgente
+41,SC0041,2026-01-27,João Pereira,Financeiro,CC1001,HD SSD 1TB,10,110.69,1106.9,TechDistribuidora Ltda,2026-02-14,Atendida,Urgente
+42,SC0042,2025-12-18,Patrícia Lima,Produção,CC1001,HD SSD 1TB,6,8040.42,48242.52,OfficeMax Solutions,2025-12-30,Rejeitada,Urgente
+43,SC0043,2025-10-16,Mariana Souza,Produção,CC4001,"Monitor 24""",3,4450.34,13351.02,Global Suprimentos,2025-11-12,Rejeitada,Média
+44,SC0044,2025-11-05,Patrícia Lima,TI,CC3001,Switch 24 portas,17,6704.23,113971.91,TechDistribuidora Ltda,2025-11-21,Atendida,Urgente
+45,SC0045,2025-10-28,Fernanda Gomes,Compras,CC1001,Cadeira Ergonômica,17,9533.57,162070.69,Global Suprimentos,2025-11-10,Atendida,Urgente
+46,SC0046,2025-10-25,Ricardo Alves,Compras,CC4001,Mouse,9,856.64,7709.76,OfficeMax Solutions,2025-10-27,Aprovada,Alta
+47,SC0047,2025-12-30,João Pereira,Logística,CC3001,HD SSD 1TB,1,3179.98,3179.98,TechDistribuidora Ltda,2026-01-22,Atendida,Baixa
+48,SC0048,2026-02-11,Ricardo Alves,Compras,CC4001,HD SSD 1TB,9,2504.55,22540.95,TechDistribuidora Ltda,2026-02-17,Em aprovação,Urgente
+49,SC0049,2025-11-06,Mariana Souza,Manutenção,CC3001,Licença de Software,4,11692.33,46769.32,OfficeMax Solutions,2025-11-15,Aprovada,Alta
+50,SC0050,2025-09-08,Patrícia Lima,Manutenção,CC2001,"Monitor 24""",14,8053.44,112748.16,TechDistribuidora Ltda,2025-09-20,Rejeitada,Urgente
+51,SC0051,2025-10-16,Patrícia Lima,Produção,CC3001,Cadeira Ergonômica,6,14471.85,86831.1,TechDistribuidora Ltda,2025-10-26,Aprovada,Alta
+52,SC0052,2026-01-04,Felipe Rocha,Manutenção,CC3001,HD SSD 1TB,7,13792.58,96548.06,TechDistribuidora Ltda,2026-01-21,Cancelada,Urgente
+53,SC0053,2025-12-10,João Pereira,Logística,CC1001,"Monitor 24""",6,1939.38,11636.28,OfficeMax Solutions,2025-12-25,Cancelada,Média
+54,SC0054,2025-12-14,Bruno Carvalho,Produção,CC2001,"Monitor 24""",16,3807.06,60912.96,InfoTech Brasil,2025-12-22,Atendida,Urgente
+55,SC0055,2026-02-23,Felipe Rocha,Logística,CC3001,Teclado,12,9923.28,119079.36,OfficeMax Solutions,2026-03-24,Atendida,Baixa
+56,SC0056,2026-02-21,Ana Costa,TI,CC1001,Switch 24 portas,13,9734.67,126550.71,TechDistribuidora Ltda,2026-03-11,Aberta,Média
+57,SC0057,2026-02-08,Felipe Rocha,RH,CC1001,Notebook,9,9415.12,84736.08,OfficeMax Solutions,2026-03-10,Aprovada,Média
+58,SC0058,2025-10-17,Ana Costa,TI,CC1002,Notebook,1,7300.88,7300.88,Global Suprimentos,2025-10-20,Cancelada,Alta
+59,SC0059,2026-02-04,Fernanda Gomes,TI,CC1001,HD SSD 1TB,17,6802.45,115641.65,OfficeMax Solutions,2026-02-08,Rejeitada,Média
+60,SC0060,2026-02-10,Patrícia Lima,TI,CC1001,Switch 24 portas,1,11248.6,11248.6,OfficeMax Solutions,2026-02-19,Aberta,Alta
+61,SC0061,2026-01-30,Patrícia Lima,TI,CC1001,Impressora,20,10742.25,214845.0,Global Suprimentos,2026-02-02,Atendida,Urgente
+62,SC0062,2026-02-18,João Pereira,RH,CC1002,Mouse,10,14096.68,140966.8,OfficeMax Solutions,2026-02-21,Atendida,Média
+63,SC0063,2025-12-23,Ana Costa,Logística,CC3001,HD SSD 1TB,3,12147.66,36442.98,Industrial Parts Co.,2025-12-31,Rejeitada,Média
+64,SC0064,2025-10-30,Fernanda Gomes,Compras,CC3001,Notebook,14,10615.76,148620.64,TechDistribuidora Ltda,2025-11-09,Rejeitada,Média
+65,SC0065,2025-09-25,Patrícia Lima,Compras,CC1002,Notebook,8,14714.8,117718.4,OfficeMax Solutions,2025-10-14,Atendida,Alta
+66,SC0066,2025-09-21,Ricardo Alves,RH,CC4001,Servidor,4,8525.57,34102.28,OfficeMax Solutions,2025-09-22,Cancelada,Urgente
+67,SC0067,2025-11-06,Ricardo Alves,RH,CC1002,Licença de Software,9,6133.53,55201.77,Global Suprimentos,2025-12-03,Aprovada,Baixa
+68,SC0068,2025-11-07,Felipe Rocha,Manutenção,CC1002,Switch 24 portas,11,5975.28,65728.08,Industrial Parts Co.,2025-12-04,Cancelada,Média
+69,SC0069,2025-10-26,Carlos Silva,Financeiro,CC4001,Impressora,8,2978.42,23827.36,Industrial Parts Co.,2025-10-27,Atendida,Média
+70,SC0070,2025-11-18,Patrícia Lima,Financeiro,CC3001,Impressora,3,188.28,564.84,Industrial Parts Co.,2025-12-14,Aprovada,Baixa
+71,SC0071,2025-12-05,Carlos Silva,Logística,CC2001,Teclado,19,1809.8,34386.2,Global Suprimentos,2025-12-19,Aprovada,Média
+72,SC0072,2026-01-02,Patrícia Lima,Compras,CC1002,Servidor,13,9106.32,118382.16,Global Suprimentos,2026-01-03,Atendida,Urgente
+73,SC0073,2025-11-15,Bruno Carvalho,Logística,CC4001,Mouse,20,9833.73,196674.6,InfoTech Brasil,2025-12-12,Aprovada,Urgente
+74,SC0074,2025-10-31,Fernanda Gomes,TI,CC4001,Notebook,13,2878.87,37425.31,Global Suprimentos,2025-11-29,Em aprovação,Urgente
+75,SC0075,2025-11-05,Bruno Carvalho,Compras,CC2001,"Monitor 24""",3,1702.2,5106.6,Industrial Parts Co.,2025-11-07,Rejeitada,Alta
+76,SC0076,2025-11-29,Bruno Carvalho,TI,CC1002,Mouse,12,6721.11,80653.32,Industrial Parts Co.,2025-12-08,Em aprovação,Urgente
+77,SC0077,2025-10-31,Ana Costa,Financeiro,CC1002,HD SSD 1TB,14,9780.8,136931.2,InfoTech Brasil,2025-11-08,Rejeitada,Média
+78,SC0078,2025-09-09,Carlos Silva,Financeiro,CC1002,Mouse,11,6393.83,70332.13,OfficeMax Solutions,2025-09-20,Aprovada,Média
+79,SC0079,2025-12-03,Felipe Rocha,Logística,CC1001,Teclado,14,2099.42,29391.88,InfoTech Brasil,2025-12-05,Em aprovação,Alta
+80,SC0080,2026-01-24,Patrícia Lima,TI,CC1001,Servidor,3,9590.21,28770.63,TechDistribuidora Ltda,2026-02-07,Cancelada,Alta
+81,SC0081,2025-10-10,João Pereira,Compras,CC1002,HD SSD 1TB,18,1373.01,24714.18,Industrial Parts Co.,2025-10-19,Cancelada,Urgente
+82,SC0082,2025-09-20,Ana Costa,RH,CC1001,Cadeira Ergonômica,18,6808.18,122547.24,OfficeMax Solutions,2025-10-11,Rejeitada,Urgente
+83,SC0083,2026-02-19,Ana Costa,RH,CC1001,Cadeira Ergonômica,10,2175.61,21756.1,OfficeMax Solutions,2026-03-07,Em aprovação,Baixa
+84,SC0084,2026-01-07,Patrícia Lima,Logística,CC3001,"Monitor 24""",13,13584.26,176595.38,Industrial Parts Co.,2026-02-04,Aberta,Alta
+85,SC0085,2025-12-19,Carlos Silva,Financeiro,CC4001,Servidor,10,6640.38,66403.8,Global Suprimentos,2025-12-20,Atendida,Alta
+86,SC0086,2025-10-14,João Pereira,RH,CC2001,HD SSD 1TB,15,14811.38,222170.7,Global Suprimentos,2025-10-30,Aprovada,Urgente
+87,SC0087,2025-12-03,Fernanda Gomes,Produção,CC3001,Teclado,1,7661.36,7661.36,TechDistribuidora Ltda,2025-12-21,Aberta,Alta
+88,SC0088,2026-02-28,Carlos Silva,Produção,CC4001,Servidor,3,9331.17,27993.51,InfoTech Brasil,2026-03-23,Aprovada,Alta
+89,SC0089,2025-10-18,Ricardo Alves,Logística,CC2001,HD SSD 1TB,3,5828.08,17484.24,Industrial Parts Co.,2025-11-03,Aprovada,Alta
+90,SC0090,2025-11-29,Felipe Rocha,Compras,CC4001,Cadeira Ergonômica,16,2542.99,40687.84,Global Suprimentos,2025-12-08,Cancelada,Média
+91,SC0091,2026-03-02,Carlos Silva,Financeiro,CC2001,Switch 24 portas,6,3272.17,19633.02,Global Suprimentos,2026-03-27,Aberta,Alta
+92,SC0092,2025-10-28,Juliana Martins,Logística,CC2001,Cadeira Ergonômica,2,10712.12,21424.24,Global Suprimentos,2025-11-21,Cancelada,Urgente
+93,SC0093,2025-10-12,Ricardo Alves,Logística,CC2001,Notebook,2,8593.17,17186.34,InfoTech Brasil,2025-10-31,Em aprovação,Urgente
+94,SC0094,2026-03-03,Ana Costa,TI,CC2001,"Monitor 24""",11,14940.41,164344.51,Industrial Parts Co.,2026-03-17,Rejeitada,Média
+95,SC0095,2026-02-26,Ana Costa,TI,CC4001,Impressora,17,7494.08,127399.36,Global Suprimentos,2026-02-27,Aprovada,Urgente
+96,SC0096,2025-12-02,Juliana Martins,RH,CC4001,"Monitor 24""",9,9928.78,89359.02,InfoTech Brasil,2025-12-19,Atendida,Alta
+97,SC0097,2026-01-17,Carlos Silva,Produção,CC1002,Switch 24 portas,2,12910.21,25820.42,Industrial Parts Co.,2026-02-11,Cancelada,Alta
+98,SC0098,2026-02-14,Felipe Rocha,Financeiro,CC4001,Servidor,15,2954.88,44323.2,InfoTech Brasil,2026-02-21,Rejeitada,Baixa
+99,SC0099,2026-01-26,João Pereira,Compras,CC4001,Cadeira Ergonômica,4,6367.98,25471.92,Industrial Parts Co.,2026-02-21,Rejeitada,Alta
+100,SC0100,2025-11-06,Carlos Silva,Manutenção,CC3001,"Monitor 24""",11,14570.18,160271.98,OfficeMax Solutions,2025-11-14,Aprovada,Alta

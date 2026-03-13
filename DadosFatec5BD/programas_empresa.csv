@@ -1,0 +1,11 @@
+id,codigo_programa,nome_programa,gerente_programa,data_inicio,status
+1,PGM001,Programa de Engenharia 1,Juliana Costa,2024-09-09,Encerrado
+2,PGM002,Programa de Engenharia 2,Rafael Alves,2024-11-19,Ativo
+3,PGM003,Programa de Engenharia 3,Rafael Alves,2024-07-09,Encerrado
+4,PGM004,Programa de Engenharia 4,Juliana Costa,2024-12-03,Planejamento
+5,PGM005,Programa de Engenharia 5,Carlos Mendes,2025-02-22,Planejamento
+6,PGM006,Programa de Engenharia 6,Juliana Costa,2024-09-09,Encerrado
+7,PGM007,Programa de Engenharia 7,Rafael Alves,2025-05-28,Encerrado
+8,PGM008,Programa de Engenharia 8,Juliana Costa,2025-05-15,Ativo
+9,PGM009,Programa de Engenharia 9,Ana Silva,2024-10-30,Ativo
+10,PGM010,Programa de Engenharia 10,Rafael Alves,2023-12-31,Planejamento

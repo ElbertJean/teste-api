@@ -1,0 +1,101 @@
+id,material_id,projeto_id,quantidade,localizacao
+1,7,61,132,Lab B
+2,10,15,110,Linha protótipo
+3,65,98,98,Depósito
+4,83,16,90,Linha protótipo
+5,2,75,78,Lab A
+6,11,10,77,Lab B
+7,99,14,90,Lab B
+8,79,22,199,Linha protótipo
+9,68,23,125,Depósito
+10,86,24,146,Lab A
+11,94,68,42,Linha protótipo
+12,4,95,111,Depósito
+13,77,38,31,Linha protótipo
+14,23,16,113,Depósito
+15,42,70,93,Lab B
+16,99,69,36,Lab A
+17,68,21,123,Depósito
+18,52,27,54,Depósito
+19,50,10,1,Lab A
+20,89,97,187,Lab A
+21,20,46,129,Lab B
+22,83,36,39,Lab B
+23,17,81,16,Lab B
+24,38,63,15,Depósito
+25,10,52,117,Lab B
+26,75,8,4,Linha protótipo
+27,35,63,15,Linha protótipo
+28,48,1,140,Lab B
+29,98,6,81,Depósito
+30,74,25,151,Depósito
+31,98,52,155,Depósito
+32,55,61,78,Linha protótipo
+33,88,56,154,Lab A
+34,76,30,40,Lab B
+35,92,71,123,Lab B
+36,17,41,108,Lab A
+37,89,11,145,Linha protótipo
+38,68,25,129,Lab A
+39,49,23,10,Lab B
+40,42,86,188,Lab A
+41,89,99,34,Depósito
+42,6,96,3,Depósito
+43,39,80,151,Linha protótipo
+44,2,70,9,Lab B
+45,95,6,134,Lab A
+46,7,95,108,Lab A
+47,60,9,194,Depósito
+48,73,54,41,Linha protótipo
+49,90,21,60,Linha protótipo
+50,67,50,6,Lab A
+51,54,51,91,Lab B
+52,90,70,119,Lab A
+53,77,34,175,Linha protótipo
+54,62,57,107,Lab A
+55,92,38,18,Lab B
+56,19,89,182,Depósito
+57,64,13,45,Lab A
+58,31,24,45,Lab B
+59,65,51,149,Depósito
+60,7,8,111,Depósito
+61,91,48,166,Lab B
+62,93,62,125,Linha protótipo
+63,49,97,62,Lab B
+64,24,40,156,Depósito
+65,22,29,173,Lab B
+66,54,37,145,Linha protótipo
+67,22,73,131,Lab B
+68,57,66,121,Lab B
+69,86,61,184,Linha protótipo
+70,5,62,54,Depósito
+71,91,24,24,Lab A
+72,93,91,137,Linha protótipo
+73,20,20,40,Lab A
+74,14,49,2,Lab B
+75,64,59,3,Lab A
+76,22,44,195,Depósito
+77,2,10,115,Depósito
+78,48,72,117,Linha protótipo
+79,89,87,108,Lab B
+80,10,20,117,Lab A
+81,31,4,56,Depósito
+82,17,48,122,Depósito
+83,11,99,13,Lab A
+84,23,38,157,Lab A
+85,55,87,4,Lab B
+86,99,68,56,Linha protótipo
+87,10,44,15,Depósito
+88,95,42,138,Linha protótipo
+89,80,50,175,Lab B
+90,7,61,48,Linha protótipo
+91,53,36,24,Linha protótipo
+92,96,4,152,Lab B
+93,32,18,11,Lab B
+94,46,100,90,Lab A
+95,78,8,59,Linha protótipo
+96,75,48,3,Depósito
+97,43,18,23,Lab B
+98,30,62,39,Linha protótipo
+99,78,44,14,Lab B
+100,84,66,38,Linha protótipo

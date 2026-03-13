@@ -1,0 +1,101 @@
+id,codigo_material,categoria,descricao,unidade_medida,fabricante,lead_time_dias,custo_estimado_usd,status
+1,MAT0001,Semicondutor,Semicondutor Driver MOSFET,pcs,Texas Instruments,40,14.71,Em avaliação
+2,MAT0002,Diodo,Diodo Schottky 1A,pcs,Texas Instruments,16,12.62,Em avaliação
+3,MAT0003,Conector,Conector Header 2.54mm,pcs,NXP,9,4.63,Ativo
+4,MAT0004,Microcontrolador,Microcontrolador PIC16F,un,Texas Instruments,15,24.19,Ativo
+5,MAT0005,Conector,Conector JST 2 pinos,pcs,NXP,32,8.43,Ativo
+6,MAT0006,Capacitor,Capacitor 100uF 16V,un,Analog Devices,13,13.46,Obsoleto
+7,MAT0007,Circuito Integrado,Circuito Integrado ADC,pcs,Infineon,21,5.48,Obsoleto
+8,MAT0008,Diodo,Diodo 1N4007,pcs,Texas Instruments,25,19.24,Ativo
+9,MAT0009,Indutor,Indutor 10uH,pcs,Microchip,39,9.87,Obsoleto
+10,MAT0010,Regulador de Tensão,Regulador de Tensão AMS1117 3.3V,pcs,Microchip,39,20.99,Ativo
+11,MAT0011,Resistor,Resistor 220Ω 1/4W,pcs,Texas Instruments,14,9.1,Obsoleto
+12,MAT0012,Chave,Chave Slide,un,Microchip,33,0.54,Em avaliação
+13,MAT0013,Transistor,Transistor PNP BC557,pcs,Microchip,37,10.6,Ativo
+14,MAT0014,Circuito Integrado,Circuito Integrado ADC,pcs,Texas Instruments,38,13.02,Obsoleto
+15,MAT0015,Transistor,Transistor NPN BC547,pcs,Infineon,44,12.15,Ativo
+16,MAT0016,Relé,Relé Relé 5V,un,Texas Instruments,13,5.74,Obsoleto
+17,MAT0017,Transistor,Transistor S8050,un,Infineon,30,9.3,Obsoleto
+18,MAT0018,Sensor,Sensor Hall,un,STMicroelectronics,34,24.96,Obsoleto
+19,MAT0019,Sensor,Sensor Temperatura,un,NXP,19,22.13,Em avaliação
+20,MAT0020,Diodo,Diodo 1N4148,un,Analog Devices,27,15.53,Obsoleto
+21,MAT0021,Indutor,Indutor 100uH,un,Microchip,31,17.39,Obsoleto
+22,MAT0022,Indutor,Indutor 100uH,un,Microchip,32,12.13,Ativo
+23,MAT0023,Regulador de Tensão,Regulador de Tensão Buck 5A,un,Analog Devices,16,21.75,Ativo
+24,MAT0024,Capacitor,Capacitor 100nF cerâmico,un,Texas Instruments,42,8.28,Em avaliação
+25,MAT0025,Chave,Chave Toggle,un,NXP,33,2.52,Em avaliação
+26,MAT0026,Cristal Oscilador,Cristal Oscilador 12 MHz,un,Infineon,30,19.14,Em avaliação
+27,MAT0027,Microcontrolador,Microcontrolador ARM Cortex-M4,pcs,Texas Instruments,13,8.11,Obsoleto
+28,MAT0028,Transistor,Transistor S8050,pcs,Microchip,26,2.27,Obsoleto
+29,MAT0029,Chave,Chave Slide,pcs,Texas Instruments,34,10.4,Obsoleto
+30,MAT0030,Semicondutor,Semicondutor MOSFET P-Channel,pcs,NXP,39,14.01,Ativo
+31,MAT0031,Capacitor,Capacitor 1uF cerâmico,un,STMicroelectronics,11,15.63,Ativo
+32,MAT0032,Capacitor,Capacitor 100nF cerâmico,pcs,NXP,7,6.07,Em avaliação
+33,MAT0033,Conector,Conector USB-C,un,Texas Instruments,4,19.6,Obsoleto
+34,MAT0034,Transistor,Transistor NPN BC547,pcs,STMicroelectronics,6,7.28,Em avaliação
+35,MAT0035,LED,LED LED vermelho 5mm,un,NXP,27,13.67,Em avaliação
+36,MAT0036,Capacitor,Capacitor 1uF cerâmico,pcs,Texas Instruments,12,14.81,Obsoleto
+37,MAT0037,Transistor,Transistor S8050,pcs,Microchip,13,24.91,Em avaliação
+38,MAT0038,Capacitor,Capacitor 100nF cerâmico,un,Microchip,42,13.38,Obsoleto
+39,MAT0039,Semicondutor,Semicondutor MOSFET N-Channel,pcs,STMicroelectronics,39,13.96,Em avaliação
+40,MAT0040,Circuito Integrado,Circuito Integrado DAC,pcs,Infineon,24,14.28,Obsoleto
+41,MAT0041,Regulador de Tensão,Regulador de Tensão Buck 5A,pcs,Texas Instruments,22,0.62,Obsoleto
+42,MAT0042,Regulador de Tensão,Regulador de Tensão LM7812,un,Texas Instruments,44,0.67,Obsoleto
+43,MAT0043,Indutor,Indutor 47uH,pcs,Texas Instruments,20,20.84,Ativo
+44,MAT0044,Microcontrolador,Microcontrolador ARM Cortex-M4,pcs,Microchip,33,9.9,Ativo
+45,MAT0045,Circuito Integrado,Circuito Integrado DAC,un,Analog Devices,34,2.2,Ativo
+46,MAT0046,Semicondutor,Semicondutor IGBT módulo,pcs,Texas Instruments,3,17.68,Obsoleto
+47,MAT0047,Capacitor,Capacitor 470uF 35V,pcs,Microchip,22,21.34,Em avaliação
+48,MAT0048,Indutor,Indutor 10uH,un,Analog Devices,40,2.85,Ativo
+49,MAT0049,Sensor,Sensor Temperatura,pcs,Analog Devices,27,6.64,Em avaliação
+50,MAT0050,Relé,Relé Relé estado sólido,pcs,STMicroelectronics,44,13.34,Ativo
+51,MAT0051,Sensor,Sensor Temperatura,pcs,Infineon,22,6.19,Ativo
+52,MAT0052,Transistor,Transistor S8050,un,Texas Instruments,39,4.07,Obsoleto
+53,MAT0053,Cristal Oscilador,Cristal Oscilador 16 MHz,un,Texas Instruments,40,9.23,Obsoleto
+54,MAT0054,Chave,Chave DIP switch,un,Infineon,6,7.3,Em avaliação
+55,MAT0055,Conector,Conector Borne KF301,pcs,NXP,10,9.22,Obsoleto
+56,MAT0056,Conector,Conector USB-C,pcs,Microchip,27,8.76,Em avaliação
+57,MAT0057,Regulador de Tensão,Regulador de Tensão AMS1117 3.3V,un,Texas Instruments,40,13.19,Em avaliação
+58,MAT0058,Sensor,Sensor Temperatura,pcs,Analog Devices,26,12.22,Em avaliação
+59,MAT0059,Relé,Relé Relé 24V,un,Texas Instruments,9,15.23,Obsoleto
+60,MAT0060,Semicondutor,Semicondutor MOSFET N-Channel,pcs,Analog Devices,16,15.67,Ativo
+61,MAT0061,Regulador de Tensão,Regulador de Tensão AMS1117 3.3V,un,NXP,10,18.94,Ativo
+62,MAT0062,Sensor,Sensor Temperatura,un,Analog Devices,41,24.28,Em avaliação
+63,MAT0063,Transistor,Transistor PNP BC557,un,Analog Devices,22,3.21,Ativo
+64,MAT0064,Cristal Oscilador,Cristal Oscilador 12 MHz,un,Infineon,35,16.48,Em avaliação
+65,MAT0065,Transistor,Transistor TIP122,pcs,Infineon,7,13.33,Obsoleto
+66,MAT0066,Microcontrolador,Microcontrolador ARM Cortex-M0,un,NXP,23,22.73,Em avaliação
+67,MAT0067,Diodo,Diodo 1N4007,un,Texas Instruments,12,18.6,Ativo
+68,MAT0068,Diodo,Diodo Zener 5.1V,pcs,STMicroelectronics,26,15.24,Ativo
+69,MAT0069,Cristal Oscilador,Cristal Oscilador 16 MHz,un,Microchip,22,3.71,Ativo
+70,MAT0070,Indutor,Indutor 100uH,pcs,STMicroelectronics,32,3.64,Ativo
+71,MAT0071,Chave,Chave Slide,pcs,Texas Instruments,27,9.84,Em avaliação
+72,MAT0072,Semicondutor,Semicondutor MOSFET N-Channel,un,Analog Devices,27,3.74,Ativo
+73,MAT0073,Cristal Oscilador,Cristal Oscilador 20 MHz,un,Texas Instruments,45,21.26,Em avaliação
+74,MAT0074,Sensor,Sensor Corrente,pcs,Microchip,22,5.1,Em avaliação
+75,MAT0075,Regulador de Tensão,Regulador de Tensão LM7812,pcs,Analog Devices,12,19.07,Obsoleto
+76,MAT0076,Relé,Relé Relé estado sólido,un,Analog Devices,37,3.1,Ativo
+77,MAT0077,Resistor,Resistor 220Ω 1/4W,un,Texas Instruments,15,4.96,Obsoleto
+78,MAT0078,Transistor,Transistor TIP122,pcs,NXP,30,8.09,Em avaliação
+79,MAT0079,Conector,Conector USB-C,pcs,Microchip,4,23.92,Em avaliação
+80,MAT0080,Regulador de Tensão,Regulador de Tensão Buck 5A,pcs,NXP,8,21.09,Em avaliação
+81,MAT0081,Semicondutor,Semicondutor IGBT módulo,un,STMicroelectronics,14,22.78,Obsoleto
+82,MAT0082,Sensor,Sensor Temperatura,pcs,Texas Instruments,20,16.68,Obsoleto
+83,MAT0083,LED,LED LED vermelho 5mm,un,STMicroelectronics,23,1.84,Em avaliação
+84,MAT0084,Diodo,Diodo Schottky 1A,pcs,Infineon,17,23.78,Obsoleto
+85,MAT0085,Diodo,Diodo 1N4007,pcs,Microchip,30,13.31,Em avaliação
+86,MAT0086,Capacitor,Capacitor 100uF 16V,pcs,Analog Devices,29,19.71,Obsoleto
+87,MAT0087,Cristal Oscilador,Cristal Oscilador 20 MHz,pcs,Microchip,17,4.71,Ativo
+88,MAT0088,Indutor,Indutor 220uH,un,Microchip,17,2.33,Ativo
+89,MAT0089,Regulador de Tensão,Regulador de Tensão LM7805,un,Texas Instruments,29,14.09,Ativo
+90,MAT0090,Transistor,Transistor PNP BC557,pcs,Infineon,22,4.53,Obsoleto
+91,MAT0091,Indutor,Indutor 1mH,pcs,STMicroelectronics,25,8.42,Em avaliação
+92,MAT0092,Diodo,Diodo 1N4148,un,Analog Devices,39,15.28,Obsoleto
+93,MAT0093,Microcontrolador,Microcontrolador ESP32,un,STMicroelectronics,11,23.62,Em avaliação
+94,MAT0094,Semicondutor,Semicondutor Driver MOSFET,un,Infineon,33,20.31,Ativo
+95,MAT0095,Capacitor,Capacitor 470uF 35V,pcs,STMicroelectronics,16,14.62,Obsoleto
+96,MAT0096,Microcontrolador,Microcontrolador PIC16F,un,NXP,13,23.11,Em avaliação
+97,MAT0097,Semicondutor,Semicondutor MOSFET P-Channel,pcs,Texas Instruments,6,9.93,Obsoleto
+98,MAT0098,Circuito Integrado,Circuito Integrado ADC,pcs,Texas Instruments,45,15.63,Ativo
+99,MAT0099,Transistor,Transistor TIP122,pcs,Microchip,12,24.03,Em avaliação
+100,MAT0100,Capacitor,Capacitor 100nF cerâmico,pcs,Microchip,17,22.75,Em avaliação

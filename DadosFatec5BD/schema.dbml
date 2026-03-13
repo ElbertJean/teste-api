@@ -1,0 +1,120 @@
+Table programas_empresa {
+  id int [pk, increment]
+  codigo_programa varchar
+  nome_programa varchar
+  gerente_programa varchar
+  data_inicio date
+  status varchar
+}
+
+Table projetos_programas {
+  id int [pk, increment]
+  codigo_projeto varchar
+  nome_projeto varchar
+  programa_id int [ref: > programas_empresa.id]
+  responsavel varchar
+  data_inicio date
+  status varchar
+}
+
+Table tarefas_projeto {
+  id int [pk, increment]
+  codigo_tarefa varchar
+  titulo varchar
+  projeto_id int [ref: > projetos_programas.id]
+  programa_id int [ref: > programas_empresa.id]
+  responsavel varchar
+  estimativa_horas int
+  status varchar
+}
+
+Table tempo_tarefas {
+  id int [pk, increment]
+  tarefa_id int [ref: > tarefas_projeto.id]
+  usuario varchar
+  data date
+  horas_trabalhadas decimal
+}
+
+Table fornecedores {
+  id int [pk, increment]
+  codigo_fornecedor varchar
+  razao_social varchar
+  nome_fantasia varchar
+  cnpj varchar
+  cidade varchar
+  estado varchar
+  email varchar
+  telefone varchar
+  condicao_pagamento varchar
+  categoria_fornecedor varchar
+  status varchar
+  data_cadastro date
+}
+
+Table materiais_engenharia_eletronica {
+  id int [pk, increment]
+  codigo_material varchar
+  categoria varchar
+  descricao varchar
+  unidade_medida varchar
+  fabricante varchar
+  lead_time_dias int
+  custo_estimado_usd decimal
+  status varchar
+}
+
+Table solicitacoes_compra {
+  id int [pk, increment]
+  numero_solicitacao varchar
+  data_solicitacao date
+  solicitante varchar
+  departamento varchar
+  centro_custo varchar
+  material_id int [ref: > materiais_engenharia_eletronica.id]
+  quantidade int
+  valor_unitario decimal
+  valor_total decimal
+  fornecedor_id int [ref: > fornecedores.id]
+  data_necessidade date
+  status varchar
+  prioridade varchar
+}
+
+Table pedidos_compra {
+  id int [pk, increment]
+  numero_pedido varchar
+  solicitacao_compra_id int [ref: > solicitacoes_compra.id]
+  data_emissao date
+  data_previsao_entrega date
+  fornecedor_id int [ref: > fornecedores.id]
+  centro_custo varchar
+  condicao_pagamento varchar
+  valor_total decimal
+  status varchar
+  prioridade varchar
+  observacoes text
+}
+
+Table compras_projeto {
+  id int [pk, increment]
+  pedido_compra_id int [ref: > pedidos_compra.id]
+  projeto_id int [ref: > projetos_programas.id]
+  valor_alocado decimal
+}
+
+Table empenho_materiais {
+  id int [pk, increment]
+  material_id int [ref: > materiais_engenharia_eletronica.id]
+  projeto_id int [ref: > projetos_programas.id]
+  quantidade_empenhada int
+  data_empenho date
+}
+
+Table estoque_materiais_projeto {
+  id int [pk, increment]
+  material_id int [ref: > materiais_engenharia_eletronica.id]
+  projeto_id int [ref: > projetos_programas.id]
+  quantidade int
+  localizacao varchar
+}

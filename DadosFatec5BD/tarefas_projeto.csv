@@ -1,0 +1,101 @@
+id,codigo_tarefa,titulo,projeto_id,programa_id,responsavel,estimativa_horas,status
+1,TASK0001,Tarefa de desenvolvimento 1,12,10,Eng1,116,Concluída
+2,TASK0002,Tarefa de desenvolvimento 2,36,8,Eng3,85,Backlog
+3,TASK0003,Tarefa de desenvolvimento 3,81,10,Eng1,83,Concluída
+4,TASK0004,Tarefa de desenvolvimento 4,82,7,Eng3,111,Em andamento
+5,TASK0005,Tarefa de desenvolvimento 5,6,1,Eng4,10,Concluída
+6,TASK0006,Tarefa de desenvolvimento 6,38,2,Eng3,77,Em andamento
+7,TASK0007,Tarefa de desenvolvimento 7,38,2,Eng3,87,Em andamento
+8,TASK0008,Tarefa de desenvolvimento 8,95,9,Eng2,26,Concluída
+9,TASK0009,Tarefa de desenvolvimento 9,76,7,Eng3,14,Concluída
+10,TASK0010,Tarefa de desenvolvimento 10,64,1,Eng3,98,Concluída
+11,TASK0011,Tarefa de desenvolvimento 11,50,5,Eng2,44,Em andamento
+12,TASK0012,Tarefa de desenvolvimento 12,10,4,Eng1,61,Backlog
+13,TASK0013,Tarefa de desenvolvimento 13,13,9,Eng3,54,Concluída
+14,TASK0014,Tarefa de desenvolvimento 14,75,7,Eng1,69,Em andamento
+15,TASK0015,Tarefa de desenvolvimento 15,95,9,Eng3,13,Backlog
+16,TASK0016,Tarefa de desenvolvimento 16,76,7,Eng3,5,Em andamento
+17,TASK0017,Tarefa de desenvolvimento 17,18,2,Eng4,69,Backlog
+18,TASK0018,Tarefa de desenvolvimento 18,90,2,Eng2,22,Concluída
+19,TASK0019,Tarefa de desenvolvimento 19,87,2,Eng1,68,Concluída
+20,TASK0020,Tarefa de desenvolvimento 20,80,10,Eng1,18,Em andamento
+21,TASK0021,Tarefa de desenvolvimento 21,40,4,Eng4,116,Em andamento
+22,TASK0022,Tarefa de desenvolvimento 22,84,4,Eng2,41,Em andamento
+23,TASK0023,Tarefa de desenvolvimento 23,67,10,Eng2,108,Concluída
+24,TASK0024,Tarefa de desenvolvimento 24,79,2,Eng4,29,Backlog
+25,TASK0025,Tarefa de desenvolvimento 25,54,3,Eng4,56,Concluída
+26,TASK0026,Tarefa de desenvolvimento 26,71,6,Eng4,24,Concluída
+27,TASK0027,Tarefa de desenvolvimento 27,74,6,Eng3,43,Backlog
+28,TASK0028,Tarefa de desenvolvimento 28,45,3,Eng4,94,Backlog
+29,TASK0029,Tarefa de desenvolvimento 29,18,2,Eng1,72,Backlog
+30,TASK0030,Tarefa de desenvolvimento 30,34,6,Eng4,17,Backlog
+31,TASK0031,Tarefa de desenvolvimento 31,27,8,Eng2,21,Em andamento
+32,TASK0032,Tarefa de desenvolvimento 32,24,6,Eng3,58,Concluída
+33,TASK0033,Tarefa de desenvolvimento 33,36,8,Eng4,88,Concluída
+34,TASK0034,Tarefa de desenvolvimento 34,60,2,Eng4,62,Concluída
+35,TASK0035,Tarefa de desenvolvimento 35,37,10,Eng1,11,Em andamento
+36,TASK0036,Tarefa de desenvolvimento 36,47,5,Eng1,53,Backlog
+37,TASK0037,Tarefa de desenvolvimento 37,13,9,Eng3,95,Backlog
+38,TASK0038,Tarefa de desenvolvimento 38,19,7,Eng2,115,Em andamento
+39,TASK0039,Tarefa de desenvolvimento 39,92,2,Eng1,90,Concluída
+40,TASK0040,Tarefa de desenvolvimento 40,5,10,Eng1,95,Em andamento
+41,TASK0041,Tarefa de desenvolvimento 41,63,5,Eng3,89,Concluída
+42,TASK0042,Tarefa de desenvolvimento 42,10,4,Eng2,103,Em andamento
+43,TASK0043,Tarefa de desenvolvimento 43,1,9,Eng1,83,Em andamento
+44,TASK0044,Tarefa de desenvolvimento 44,19,7,Eng3,19,Em andamento
+45,TASK0045,Tarefa de desenvolvimento 45,28,9,Eng1,32,Concluída
+46,TASK0046,Tarefa de desenvolvimento 46,84,4,Eng1,11,Backlog
+47,TASK0047,Tarefa de desenvolvimento 47,37,10,Eng3,63,Backlog
+48,TASK0048,Tarefa de desenvolvimento 48,3,2,Eng1,97,Concluída
+49,TASK0049,Tarefa de desenvolvimento 49,87,2,Eng1,98,Backlog
+50,TASK0050,Tarefa de desenvolvimento 50,69,7,Eng1,38,Em andamento
+51,TASK0051,Tarefa de desenvolvimento 51,55,4,Eng2,31,Backlog
+52,TASK0052,Tarefa de desenvolvimento 52,26,3,Eng1,119,Em andamento
+53,TASK0053,Tarefa de desenvolvimento 53,65,8,Eng2,35,Em andamento
+54,TASK0054,Tarefa de desenvolvimento 54,46,5,Eng3,80,Concluída
+55,TASK0055,Tarefa de desenvolvimento 55,61,7,Eng1,102,Concluída
+56,TASK0056,Tarefa de desenvolvimento 56,89,7,Eng2,75,Concluída
+57,TASK0057,Tarefa de desenvolvimento 57,91,10,Eng4,99,Backlog
+58,TASK0058,Tarefa de desenvolvimento 58,94,6,Eng1,118,Backlog
+59,TASK0059,Tarefa de desenvolvimento 59,67,10,Eng2,31,Backlog
+60,TASK0060,Tarefa de desenvolvimento 60,4,1,Eng3,77,Em andamento
+61,TASK0061,Tarefa de desenvolvimento 61,98,8,Eng3,52,Concluída
+62,TASK0062,Tarefa de desenvolvimento 62,7,2,Eng2,67,Em andamento
+63,TASK0063,Tarefa de desenvolvimento 63,44,3,Eng3,90,Em andamento
+64,TASK0064,Tarefa de desenvolvimento 64,84,4,Eng4,90,Concluída
+65,TASK0065,Tarefa de desenvolvimento 65,81,10,Eng4,103,Concluída
+66,TASK0066,Tarefa de desenvolvimento 66,23,1,Eng4,113,Concluída
+67,TASK0067,Tarefa de desenvolvimento 67,92,2,Eng3,23,Concluída
+68,TASK0068,Tarefa de desenvolvimento 68,35,7,Eng4,6,Em andamento
+69,TASK0069,Tarefa de desenvolvimento 69,15,10,Eng4,21,Concluída
+70,TASK0070,Tarefa de desenvolvimento 70,40,4,Eng3,104,Em andamento
+71,TASK0071,Tarefa de desenvolvimento 71,87,2,Eng4,108,Backlog
+72,TASK0072,Tarefa de desenvolvimento 72,18,2,Eng4,27,Concluída
+73,TASK0073,Tarefa de desenvolvimento 73,49,5,Eng3,54,Concluída
+74,TASK0074,Tarefa de desenvolvimento 74,3,2,Eng3,15,Em andamento
+75,TASK0075,Tarefa de desenvolvimento 75,49,5,Eng1,55,Em andamento
+76,TASK0076,Tarefa de desenvolvimento 76,87,2,Eng2,20,Backlog
+77,TASK0077,Tarefa de desenvolvimento 77,100,10,Eng1,59,Em andamento
+78,TASK0078,Tarefa de desenvolvimento 78,86,2,Eng3,85,Em andamento
+79,TASK0079,Tarefa de desenvolvimento 79,19,7,Eng4,120,Backlog
+80,TASK0080,Tarefa de desenvolvimento 80,41,8,Eng3,64,Backlog
+81,TASK0081,Tarefa de desenvolvimento 81,76,7,Eng2,16,Backlog
+82,TASK0082,Tarefa de desenvolvimento 82,89,7,Eng2,45,Concluída
+83,TASK0083,Tarefa de desenvolvimento 83,46,5,Eng1,73,Concluída
+84,TASK0084,Tarefa de desenvolvimento 84,69,7,Eng4,84,Em andamento
+85,TASK0085,Tarefa de desenvolvimento 85,38,2,Eng4,42,Backlog
+86,TASK0086,Tarefa de desenvolvimento 86,61,7,Eng3,110,Concluída
+87,TASK0087,Tarefa de desenvolvimento 87,6,1,Eng3,61,Backlog
+88,TASK0088,Tarefa de desenvolvimento 88,19,7,Eng3,78,Backlog
+89,TASK0089,Tarefa de desenvolvimento 89,78,10,Eng3,45,Em andamento
+90,TASK0090,Tarefa de desenvolvimento 90,70,10,Eng4,44,Backlog
+91,TASK0091,Tarefa de desenvolvimento 91,26,3,Eng4,39,Concluída
+92,TASK0092,Tarefa de desenvolvimento 92,74,6,Eng4,30,Concluída
+93,TASK0093,Tarefa de desenvolvimento 93,24,6,Eng2,100,Em andamento
+94,TASK0094,Tarefa de desenvolvimento 94,87,2,Eng4,15,Concluída
+95,TASK0095,Tarefa de desenvolvimento 95,76,7,Eng4,64,Em andamento
+96,TASK0096,Tarefa de desenvolvimento 96,32,3,Eng4,106,Backlog
+97,TASK0097,Tarefa de desenvolvimento 97,23,1,Eng3,36,Em andamento
+98,TASK0098,Tarefa de desenvolvimento 98,53,10,Eng1,53,Concluída
+99,TASK0099,Tarefa de desenvolvimento 99,7,2,Eng3,79,Backlog
+100,TASK0100,Tarefa de desenvolvimento 100,29,8,Eng3,31,Concluída
