@@ -1,37 +1,39 @@
 import { useState } from 'react';
 import {
-    programas_empresa,
-    projetos_programas,
-    tarefas_projeto,
-    tempo_tarefas,
-    fornecedores,
-    materiais_engenharia_eletronica,
-    solicitacoes_compra,
-    pedidos_compra,
-    compras_projeto,
-    empenho_materiais,
-    estoque_materiais_projeto
+    dim_programa,
+    dim_projeto,
+    dim_tarefa,
+    fato_tarefa,
+    dim_fornecedor,
+    dim_material,
+    dim_solicitacao,
+    fato_compra,
+    ext_compras_projeto,
+    fato_empenho,
+    ext_estoque_materiais_projeto,
+    dim_data
 } from '../data/mockData';
 import { Database as DatabaseIcon, Upload } from 'lucide-react';
 
-type TableKey = 'programas_empresa' | 'projetos_programas' | 'tarefas_projeto' | 'tempo_tarefas' | 'fornecedores' | 'materiais_engenharia_eletronica' | 'solicitacoes_compra' | 'pedidos_compra' | 'compras_projeto' | 'empenho_materiais' | 'estoque_materiais_projeto';
+type TableKey = 'dim_programa' | 'dim_projeto' | 'dim_tarefa' | 'fato_tarefa' | 'dim_fornecedor' | 'dim_material' | 'dim_solicitacao' | 'fato_compra' | 'ext_compras_projeto' | 'fato_empenho' | 'ext_estoque_materiais_projeto' | 'dim_data';
 
 const tablesConfig: { key: TableKey; label: string; data: any[] }[] = [
-    { key: 'programas_empresa', label: 'Programas (Empresa)', data: programas_empresa },
-    { key: 'projetos_programas', label: 'Projetos (Programas)', data: projetos_programas },
-    { key: 'tarefas_projeto', label: 'Tarefas (Projeto)', data: tarefas_projeto },
-    { key: 'tempo_tarefas', label: 'Horas (Tarefas)', data: tempo_tarefas },
-    { key: 'fornecedores', label: 'Fornecedores', data: fornecedores },
-    { key: 'materiais_engenharia_eletronica', label: 'Materiais (Eng. Eletrônica)', data: materiais_engenharia_eletronica },
-    { key: 'solicitacoes_compra', label: 'Solicitações de Compra', data: solicitacoes_compra },
-    { key: 'pedidos_compra', label: 'Pedidos de Compra', data: pedidos_compra },
-    { key: 'compras_projeto', label: 'Compras (Projeto)', data: compras_projeto },
-    { key: 'empenho_materiais', label: 'Empenho de Materiais', data: empenho_materiais },
-    { key: 'estoque_materiais_projeto', label: 'Estoque (Projetos)', data: estoque_materiais_projeto },
+    { key: 'dim_programa', label: 'Programas (dim_programa)', data: dim_programa },
+    { key: 'dim_projeto', label: 'Projetos (dim_projeto)', data: dim_projeto },
+    { key: 'dim_tarefa', label: 'Tarefas (dim_tarefa)', data: dim_tarefa },
+    { key: 'fato_tarefa', label: 'Horas (fato_tarefa)', data: fato_tarefa },
+    { key: 'dim_fornecedor', label: 'Fornecedores (dim_fornecedor)', data: dim_fornecedor },
+    { key: 'dim_material', label: 'Materiais (dim_material)', data: dim_material },
+    { key: 'dim_solicitacao', label: 'Solicitações (dim_solicitacao)', data: dim_solicitacao },
+    { key: 'fato_compra', label: 'Compras (fato_compra)', data: fato_compra },
+    { key: 'ext_compras_projeto', label: 'Vínculo Compra/Proj (ext)', data: ext_compras_projeto },
+    { key: 'fato_empenho', label: 'Empenho (fato_empenho)', data: fato_empenho },
+    { key: 'ext_estoque_materiais_projeto', label: 'Estoque (ext)', data: ext_estoque_materiais_projeto },
+    { key: 'dim_data', label: 'Calendário (dim_data)', data: dim_data },
 ];
 
 export default function DataExplorer() {
-    const [selectedTable, setSelectedTable] = useState<TableKey>('programas_empresa');
+    const [selectedTable, setSelectedTable] = useState<TableKey>('dim_programa');
 
     const currentTableData = tablesConfig.find(t => t.key === selectedTable)?.data || [];
 

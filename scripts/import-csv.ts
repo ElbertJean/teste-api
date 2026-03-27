@@ -1,58 +1,137 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import * as Papa from 'papaparse';
 
-const csvDir = path.resolve(__dirname, '../DadosFatec5BD');
-const outputFile = path.resolve(__dirname, '../src/data/dbGenerated.ts');
+const root = process.cwd();
+const csvDir = path.join(root, 'csv_fatec');
+const outputFile = path.join(root, 'src/data/dbGenerated.ts');
 
-const tableNames = [
-    'programas_empresa',
-    'projetos_programas',
-    'tarefas_projeto',
-    'tempo_tarefas',
-    'fornecedores',
-    'materiais_engenharia_eletronica',
-    'solicitacoes_compra',
-    'pedidos_compra',
-    'compras_projeto',
-    'empenho_materiais',
-    'estoque_materiais_projeto'
-];
+const tableMappings: Record<string, string> = {
+  'dim_programa': 'programas.csv',
+  'dim_projeto': 'projetos.csv',
+  'dim_tarefa': 'tarefas_projeto.csv',
+  'dim_solicitacao': 'solicitacoes_compra.csv',
+  'dim_material': 'materiais.csv',
+  'dim_fornecedor': 'fornecedores.csv',
+  'fato_tarefa': 'tempo_tarefas.csv',
+  'fato_empenho': 'empenho_materiais.csv',
+  'fato_compra': 'pedidos_compra.csv',
+  'ext_compras_projeto': 'compras_projeto.csv',
+  'ext_estoque_materiais_projeto': 'estoque_materiais_projeto.csv',
+};
 
-let generatedCode = `// Arquivo gerado automaticamente a partir dos CSVs.\n// NÃO EDITE MANUALMENTE!\n\n`;
+const dateFields: Record<string, string[]> = {
+  'dim_programa': ['data_inicio', 'data_fim_prevista'],
+  'dim_projeto': ['data_inicio', 'data_fim_prevista'],
+  'dim_tarefa': ['data_inicio', 'data_fim_prevista'],
+  'dim_solicitacao': ['data_solicitacao'],
+  'fato_tarefa': ['data'],
+  'fato_empenho': ['data_empenho'],
+  'fato_compra': ['data_pedido', 'data_previsao_entrega'],
+};
 
-tableNames.forEach((tableName) => {
-    const csvPath = path.join(csvDir, `${tableName}.csv`);
-    if (fs.existsSync(csvPath)) {
-        const fileContent = fs.readFileSync(csvPath, 'utf-8');
-        const parsed = Papa.parse(fileContent, {
-            header: true,
-            dynamicTyping: true,
-            skipEmptyLines: true,
-        });
+function parseCSV(filePath: string) {
+  if (!fs.existsSync(filePath)) {
+    console.warn(`Aviso: Arquivo não encontrado: ${filePath}`);
+    return [];
+  }
+  const content = fs.readFileSync(filePath, 'utf-8');
+  const lines = content.split(/\r?\n/).filter(line => line.trim());
+  if (lines.length === 0) return [];
 
-        // Generate Type
-        if (parsed.data.length > 0) {
-            const firstRow = parsed.data[0] as Record<string, any>;
-            let interfaceCode = `export interface ${tableName}Type {\n`;
-            for (const key of Object.keys(firstRow)) {
-                let typeOfVal = typeof firstRow[key];
-                if (firstRow[key] === null || firstRow[key] === undefined) typeOfVal = 'any';
-                interfaceCode += `  ${key}: ${typeOfVal} | null;\n`;
-            }
-            interfaceCode += `}\n\n`;
-            generatedCode += interfaceCode;
+  const headers = lines[0].split(',').map(h => h.trim());
+  return lines.slice(1).map(line => {
+    const values = line.split(',').map(v => v.trim());
+    const obj: any = {};
+    headers.forEach((header, index) => {
+      let val: any = values[index];
+      if (val === undefined || val === '') {
+        obj[header] = null;
+      } else if (!isNaN(Number(val)) && val.toLowerCase() !== 'true' && val.toLowerCase() !== 'false' && !val.includes('-')) {
+        obj[header] = Number(val);
+      } else {
+        obj[header] = val;
+      }
+    });
+    return obj;
+  });
+}
 
-            // Generate Data Array
-            generatedCode += `export const ${tableName}: ${tableName}Type[] = ${JSON.stringify(parsed.data, null, 2)};\n\n`;
-        } else {
-            generatedCode += `export const ${tableName}: any[] = [];\n\n`;
-        }
-    } else {
-        console.warn(`Arquivo não encontrado: ${csvPath}`);
-        generatedCode += `export const ${tableName}: any[] = [];\n\n`;
-    }
+function formatDateToId(dateStr: string | null): number | null {
+  if (!dateStr || typeof dateStr !== 'string' || !dateStr.includes('-')) return null;
+  const parts = dateStr.split('-');
+  if (parts.length !== 3) return null;
+  return Number(parts.join('')); // YYYYMMDD
+}
+
+const allData: Record<string, any[]> = {};
+const uniqueDates = new Set<string>();
+
+for (const [tableName, fileName] of Object.entries(tableMappings)) {
+  const filePath = path.join(csvDir, fileName);
+  const data = parseCSV(filePath);
+  allData[tableName] = data;
+
+  const fields = dateFields[tableName] || [];
+  data.forEach(row => {
+    fields.forEach(field => {
+      const val = row[field];
+      if (val && typeof val === 'string' && val.includes('-')) {
+        uniqueDates.add(val);
+      }
+    });
+  });
+}
+
+const dim_data = Array.from(uniqueDates).sort().map(dateStr => {
+  const [ano, mes, dia] = dateStr.split('-').map(Number);
+  return {
+    id: Number(dateStr.replace(/-/g, '')),
+    dia,
+    mes,
+    ano
+  };
 });
 
-fs.writeFileSync(outputFile, generatedCode, 'utf-8');
-console.log(`Arquivo Typescript gerado em: ${outputFile}`);
+for (const [tableName, data] of Object.entries(allData)) {
+  const fields = dateFields[tableName] || [];
+  data.forEach(row => {
+    fields.forEach(field => {
+      const dateId = formatDateToId(row[field]);
+      if (dateId) {
+        row[field] = dateId;
+      }
+    });
+  });
+}
+
+let tsContent = `// Arquivo gerado automaticamente a partir dos CSVs.
+// NÃO EDITE MANUALMENTE!
+
+export interface dim_dataType {
+  id: number;
+  dia: number;
+  mes: number;
+  ano: number;
+}
+
+export const dim_data: dim_dataType[] = ${JSON.stringify(dim_data, null, 2)};
+
+`;
+
+for (const [tableName, data] of Object.entries(allData)) {
+  const interfaceName = `${tableName}Type`;
+  const headers = data.length > 0 ? Object.keys(data[0]) : [];
+  
+  tsContent += `export interface ${interfaceName} {\n`;
+  headers.forEach(h => {
+    const val = data[0][h];
+    const type = typeof val === 'number' ? 'number | null' : 'string | null';
+    tsContent += `  ${h}: ${type};\n`;
+  });
+  tsContent += `}\n\n`;
+  
+  tsContent += `export const ${tableName}: ${interfaceName}[] = ${JSON.stringify(data, null, 2)};\n\n`;
+}
+
+fs.writeFileSync(outputFile, tsContent);
+console.log(`Sucesso: ${outputFile} gerado com ${dim_data.length} datas e ${Object.keys(allData).length} tabelas!`);

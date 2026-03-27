@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { fornecedores, pedidos_compra, solicitacoes_compra } from '../data/mockData';
+import { dim_fornecedor, fato_compra } from '../data/mockData';
 import { Search, Users } from 'lucide-react';
 import clsx from 'clsx';
 
@@ -8,13 +8,13 @@ export default function Fornecedores() {
     const [filterStatus, setFilterStatus] = useState('all');
     const [filterCategoria, setFilterCategoria] = useState('all');
 
-    const categoriasUnicas = Array.from(new Set(fornecedores.map(f => f.categoria_fornecedor).filter(Boolean)));
+    const categoriasUnicas = Array.from(new Set(dim_fornecedor.map(f => f.categoria).filter((cat): cat is string => Boolean(cat))));
 
-    const filteredFornecedores = fornecedores.filter(f => {
+    const filteredFornecedores = dim_fornecedor.filter(f => {
         const matchesSearch = (f.razao_social || '').toLowerCase().includes(searchTerm.toLowerCase()) || 
-                              String(f.cnpj || '').includes(searchTerm);
+                               (f.codigo_fornecedor || '').toLowerCase().includes(searchTerm.toLowerCase());
         const matchesStatus = filterStatus === 'all' || f.status === filterStatus;
-        const matchesCategoria = filterCategoria === 'all' || f.categoria_fornecedor === filterCategoria;
+        const matchesCategoria = filterCategoria === 'all' || f.categoria === filterCategoria;
         
         return matchesSearch && matchesStatus && matchesCategoria;
     });
@@ -37,7 +37,7 @@ export default function Fornecedores() {
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
                     <input
                         type="text"
-                        placeholder="Buscar por Razão Social ou CNPJ..."
+                        placeholder="Buscar por Razão Social ou Código..."
                         className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
@@ -74,27 +74,22 @@ export default function Fornecedores() {
                         <thead className="bg-gray-50 text-gray-500 font-medium border-b border-gray-200">
                             <tr>
                                 <th className="px-6 py-4">Razão Social</th>
-                                <th className="px-6 py-4">CNPJ</th>
+                                <th className="px-6 py-4">Código</th>
                                 <th className="px-6 py-4">Cidade/Estado</th>
                                 <th className="px-6 py-4">Categoria</th>
-                                <th className="px-6 py-4">Condição Pgto</th>
-                                <th className="px-6 py-4 text-center">Qtd Solicit.</th>
                                 <th className="px-6 py-4 text-center">Qtd Pedidos</th>
                                 <th className="px-6 py-4">Status</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-200">
-                            {filteredFornecedores.map(f => {
-                                const qtdSolicitacoes = solicitacoes_compra.filter(s => s.fornecedor === f.razao_social || s.fornecedor === f.nome_fantasia).length;
-                                const qtdPedidos = pedidos_compra.filter(p => p.fornecedor_id === f.id).length;
+                             {filteredFornecedores.map(f => {
+                                const qtdPedidos = fato_compra.filter(p => p.fornecedor_id === f.id).length;
                                 return (
                                     <tr key={f.id} className="hover:bg-gray-50 transition-colors">
                                         <td className="px-6 py-4 font-medium text-gray-900">{f.razao_social}</td>
-                                        <td className="px-6 py-4 text-gray-600">{f.cnpj}</td>
+                                        <td className="px-6 py-4 text-gray-600">{f.codigo_fornecedor}</td>
                                         <td className="px-6 py-4 text-gray-600">{f.cidade} - {f.estado}</td>
-                                        <td className="px-6 py-4 text-gray-600">{f.categoria_fornecedor}</td>
-                                        <td className="px-6 py-4 text-gray-600">{f.condicao_pagamento}</td>
-                                        <td className="px-6 py-4 text-center font-medium text-blue-600">{qtdSolicitacoes}</td>
+                                        <td className="px-6 py-4 text-gray-600">{f.categoria}</td>
                                         <td className="px-6 py-4 text-center font-medium text-purple-600">{qtdPedidos}</td>
                                         <td className="px-6 py-4">
                                             <span className={clsx("inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium", f.status === 'Ativo' ? "bg-green-100 text-green-800" : f.status === 'Inativo' ? "bg-red-100 text-red-800" : "bg-gray-100 text-gray-800")}>{f.status}</span>

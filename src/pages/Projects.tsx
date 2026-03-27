@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { programas_empresa, projetos_programas, pedidos_compra, compras_projeto } from '../data/mockData';
+import { dim_programa, dim_projeto, fato_compra, ext_compras_projeto } from '../data/mockData';
 import { Search, MoreVertical, Calendar, DollarSign, Activity, X, LayoutGrid, List } from 'lucide-react';
 import clsx from 'clsx';
-import type { projetos_programasType } from '../data/dbGenerated';
+import type { dim_projetoType } from '../data/dbGenerated';
 
 export default function Projects() {
     const [searchTerm, setSearchTerm] = useState('');
-    const [projectList, setProjectList] = useState<projetos_programasType[]>(projetos_programas);
+    const [projectList, setProjectList] = useState<dim_projetoType[]>(dim_projeto);
     const [viewMode, setViewMode] = useState<'cards' | 'list'>('cards');
     const [filterProgram, setFilterProgram] = useState<string>('all');
     const [filterStatus, setFilterStatus] = useState<string>('all');
@@ -15,7 +15,7 @@ export default function Projects() {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [newProject, setNewProject] = useState({
         nome_projeto: '',
-        programa_id: programas_empresa[0]?.id || 1,
+        programa_id: dim_programa[0]?.id || 1,
         status: 'Planejamento' as const,
         data_inicio: '',
         responsavel: ''
@@ -25,13 +25,25 @@ export default function Projects() {
         return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
     };
 
+    const formatDateId = (dateId: number | null | undefined) => {
+        if (!dateId) return '-';
+        const s = String(dateId);
+        if (s.length !== 8) return s;
+        return `${s.substring(6, 8)}/${s.substring(4, 6)}/${s.substring(0, 4)}`;
+    };
+
+    const dateToId = (dateStr: string) => {
+        if (!dateStr) return 0;
+        return Number(dateStr.replace(/-/g, ''));
+    };
+
     const getProjectCost = (projectId: number | null) => {
         if (!projectId) return 0;
         // Obter os pedidos de compra atrelados ao projeto
-        const comprasDoProjeto = compras_projeto.filter(cp => cp.projeto_id === projectId);
+        const comprasDoProjeto = ext_compras_projeto.filter(cp => cp.projeto_id === projectId);
         let materiaisCost = 0;
         comprasDoProjeto.forEach(cp => {
-            const pedido = pedidos_compra.find(p => p.id === cp.pedido_compra_id);
+            const pedido = fato_compra.find(p => p.id === cp.pedido_compra_id);
             if (pedido) materiaisCost += (pedido.valor_total || 0);
         });
 
@@ -50,17 +62,20 @@ export default function Projects() {
 
     const handleAddProject = (e: React.FormEvent) => {
         e.preventDefault();
-        const createdProject: projetos_programasType = {
+        const createdProject: dim_projetoType = {
             id: projectList.length + 1,
             codigo_projeto: `PRJ00${projectList.length + 1}`,
             ...newProject,
             programa_id: Number(newProject.programa_id),
+            custo_hora: 0,
+            data_inicio: dateToId(newProject.data_inicio),
+            data_fim_prevista: 0
         };
         setProjectList([...projectList, createdProject]);
         setIsModalOpen(false);
         setNewProject({
             nome_projeto: '',
-            programa_id: programas_empresa[0]?.id || 1,
+            programa_id: dim_programa[0]?.id || 1,
             status: 'Planejamento',
             data_inicio: '',
             responsavel: ''
@@ -101,7 +116,7 @@ export default function Projects() {
                         onChange={(e) => setFilterProgram(e.target.value)}
                     >
                         <option value="all">Todos os Programas</option>
-                        {programas_empresa.map(p => (
+                        {dim_programa.map(p => (
                             <option key={p.id} value={p.id || ''}>{p.nome_programa}</option>
                         ))}
                     </select>
@@ -141,7 +156,7 @@ export default function Projects() {
             {viewMode === 'cards' ? (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {filteredProjects.map(project => {
-                    const program = programas_empresa.find(p => p.id === project.programa_id);
+                    const program = dim_programa.find(p => p.id === project.programa_id);
                     const totalCost = getProjectCost(project.id);
 
                     return (
@@ -172,7 +187,7 @@ export default function Projects() {
                             <div className="space-y-3 mb-6">
                                 <div className="flex items-center text-sm text-gray-600">
                                     <Calendar size={16} className="mr-2 text-gray-400" />
-                                    Início: {project.data_inicio ? new Date(project.data_inicio).toLocaleDateString('pt-BR') : '-'}
+                                    Início: {formatDateId(project.data_inicio)}
                                 </div>
                                 <div className="flex items-center text-sm text-gray-600">
                                     <Activity size={16} className="mr-2 text-gray-400" />
@@ -209,7 +224,7 @@ export default function Projects() {
                             </thead>
                             <tbody className="divide-y divide-gray-200">
                                 {filteredProjects.map(project => {
-                                    const program = programas_empresa.find(p => p.id === project.programa_id);
+                                    const program = dim_programa.find(p => p.id === project.programa_id);
                                     const totalCost = getProjectCost(project.id);
                                     return (
                                         <tr key={project.id} className="hover:bg-gray-50 transition-colors">
@@ -226,7 +241,7 @@ export default function Projects() {
                                             </td>
                                             <td className="px-6 py-4 font-medium text-gray-900">{project.nome_projeto || 'Sem nome'}</td>
                                             <td className="px-6 py-4 text-gray-500">{program?.nome_programa || 'Programa não encontrado'}</td>
-                                            <td className="px-6 py-4 text-gray-500">{project.data_inicio ? new Date(project.data_inicio).toLocaleDateString('pt-BR') : '-'}</td>
+                                            <td className="px-6 py-4 text-gray-500">{formatDateId(project.data_inicio)}</td>
                                             <td className="px-6 py-4 text-gray-500">{project.responsavel || '-'}</td>
                                             <td className="px-6 py-4 text-right font-medium text-emerald-700">{formatCurrency(totalCost)}</td>
                                             <td className="px-6 py-4 text-right">
@@ -279,7 +294,7 @@ export default function Projects() {
                                     onChange={e => setNewProject({ ...newProject, programa_id: Number(e.target.value) })}
                                     className="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
                                 >
-                                    {programas_empresa.map(p => (
+                                    {dim_programa.map(p => (
                                         <option key={p.id} value={p.id || 0}>{p.nome_programa}</option>
                                     ))}
                                 </select>

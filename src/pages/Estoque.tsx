@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { estoque_materiais_projeto, materiais_engenharia_eletronica, projetos_programas, programas_empresa } from '../data/mockData';
+import { ext_estoque_materiais_projeto, dim_material, dim_projeto, dim_programa } from '../data/mockData';
 import { Search, Archive } from 'lucide-react';
 
 export default function Estoque() {
@@ -7,11 +7,11 @@ export default function Estoque() {
     const [filterCategoria, setFilterCategoria] = useState('all');
     const [filterProgram, setFilterProgram] = useState('all');
 
-    const categoriasUnicas = Array.from(new Set(materiais_engenharia_eletronica.map(m => m.categoria).filter(Boolean)));
+    const categoriasUnicas = Array.from(new Set(dim_material.map(m => m.categoria).filter((cat): cat is string => Boolean(cat))));
 
-    const filteredEstoque = estoque_materiais_projeto.filter(est => {
-        const mat = materiais_engenharia_eletronica.find(m => m.id === est.material_id);
-        const proj = projetos_programas.find(p => p.id === est.projeto_id);
+    const filteredEstoque = ext_estoque_materiais_projeto.filter(est => {
+        const mat = dim_material.find(m => m.id === est.material_id);
+        const proj = dim_projeto.find(p => p.id === est.projeto_id);
 
         const matchesSearch = (mat?.codigo_material || '').toLowerCase().includes(searchTerm.toLowerCase()) || 
                               (mat?.descricao || '').toLowerCase().includes(searchTerm.toLowerCase());
@@ -52,7 +52,7 @@ export default function Estoque() {
                         onChange={(e) => setFilterProgram(e.target.value)}
                     >
                         <option value="all">Todos os Programas</option>
-                        {programas_empresa.map(p => (
+                        {dim_programa.map(p => (
                             <option key={p.id} value={p.id || ''}>{p.nome_programa}</option>
                         ))}
                     </select>
@@ -85,8 +85,8 @@ export default function Estoque() {
                         </thead>
                         <tbody className="divide-y divide-gray-200">
                             {filteredEstoque.map(est => {
-                                const m = materiais_engenharia_eletronica.find(x => x.id === est.material_id);
-                                const proj = projetos_programas.find(x => x.id === est.projeto_id);
+                                const m = dim_material.find(x => x.id === est.material_id);
+                                const proj = dim_projeto.find(x => x.id === est.projeto_id);
                                 return (
                                     <tr key={est.id} className="hover:bg-gray-50 transition-colors">
                                         <td className="px-6 py-4 font-medium text-gray-900">{m?.codigo_material}</td>

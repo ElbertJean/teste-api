@@ -1,14 +1,14 @@
 import { useState, useMemo } from 'react';
 import {
-    programas_empresa,
-    projetos_programas,
-    pedidos_compra,
-    tempo_tarefas,
-    estoque_materiais_projeto,
-    empenho_materiais,
-    compras_projeto,
-    tarefas_projeto,
-    materiais_engenharia_eletronica
+    dim_programa,
+    dim_projeto,
+    fato_compra,
+    fato_tarefa,
+    ext_estoque_materiais_projeto,
+    fato_empenho,
+    ext_compras_projeto,
+    dim_tarefa,
+    dim_material
 } from '../data/mockData';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend, AreaChart, Area } from 'recharts';
 import { DollarSign, Layers, Filter, Calendar, TrendingUp, Package, FileText } from 'lucide-react';
@@ -33,30 +33,44 @@ export default function Overview() {
     const DOLAR_QUOTATION = 5.20;
     const HOUR_COST = 150.00; // Custo médio fictício por hora trabalhada
 
+    const formatDateId = (dateId: number | null | undefined) => {
+        if (!dateId) return '-';
+        const s = String(dateId);
+        if (s.length !== 8) return s;
+        return `${s.substring(6, 8)}/${s.substring(4, 6)}/${s.substring(0, 4)}`;
+    };
+
+    const dateIdToIso = (dateId: number | null | undefined) => {
+        if (!dateId) return '';
+        const s = String(dateId);
+        if (s.length !== 8) return '';
+        return `${s.substring(0, 4)}-${s.substring(4, 6)}-${s.substring(6, 8)}`;
+    };
+
     // Filtragem
     const filteredProjects = selectedProgramId === 'all'
-        ? projetos_programas
-        : projetos_programas.filter(p => p.programa_id === Number(selectedProgramId));
+        ? dim_projeto
+        : dim_projeto.filter(p => p.programa_id === Number(selectedProgramId));
 
     const filteredProjectIds = filteredProjects.map(p => p.id);
 
     // Cálculos Gerais Mapeados (por projeto)
-    const validComprasProjeto = compras_projeto.filter(cp => 
+    const validComprasProjeto = ext_compras_projeto.filter(cp => 
         selectedProgramId === 'all' || filteredProjectIds.includes(cp.projeto_id)
     );
 
-    const validTarefas = tarefas_projeto.filter(t => 
+    const validTarefas = dim_tarefa.filter(t => 
         selectedProgramId === 'all' || filteredProjectIds.includes(t.projeto_id)
     );
     const validTarefasIds = validTarefas.map(t => t.id);
 
-    const validTempoTarefas = tempo_tarefas.filter(tt => validTarefasIds.includes(tt.tarefa_id));
+    const validTempoTarefas = fato_tarefa.filter(tt => validTarefasIds.includes(tt.tarefa_id));
 
-    const validEstoque = estoque_materiais_projeto.filter(e => 
+    const validEstoque = ext_estoque_materiais_projeto.filter(e => 
         selectedProgramId === 'all' || filteredProjectIds.includes(e.projeto_id)
     );
 
-    const validEmpenho = empenho_materiais.filter(em => 
+    const validEmpenho = fato_empenho.filter(em => 
         selectedProgramId === 'all' || filteredProjectIds.includes(em.projeto_id)
     );
 
@@ -66,29 +80,29 @@ export default function Overview() {
     const totalDesembolso = totalComprasValor + totalHorasValor;
 
     const totalInventoryValue = validEstoque.reduce((acc, est) => {
-        const mat = materiais_engenharia_eletronica.find(m => m.id === est.material_id);
-        const unitCostBrl = (mat?.custo_estimado_usd || 0) * DOLAR_QUOTATION;
+        const mat = dim_material.find(m => m.id === est.material_id);
+        const unitCostBrl = (mat?.custo_estimado || 0) * DOLAR_QUOTATION;
         return acc + ((est.quantidade || 0) * unitCostBrl);
     }, 0);
 
     const totalCommitmentValue = validEmpenho.reduce((acc, emp) => {
-        const mat = materiais_engenharia_eletronica.find(m => m.id === emp.material_id);
-        const unitCostBrl = (mat?.custo_estimado_usd || 0) * DOLAR_QUOTATION;
+        const mat = dim_material.find(m => m.id === emp.material_id);
+        const unitCostBrl = (mat?.custo_estimado || 0) * DOLAR_QUOTATION;
         return acc + ((emp.quantidade_empenhada || 0) * unitCostBrl);
     }, 0);
 
 
     // Gráfico Custo por Programa
-    const chartPrograms = selectedProgramId === 'all' ? programas_empresa : programas_empresa.filter(p => p.id === Number(selectedProgramId));
+    const chartPrograms = selectedProgramId === 'all' ? dim_programa : dim_programa.filter(p => p.id === Number(selectedProgramId));
     const programCosts = chartPrograms.map(prog => {
-        const progProjectsIds = projetos_programas.filter(p => p.programa_id === prog.id).map(p => p.id);
+        const progProjectsIds = dim_projeto.filter(p => p.programa_id === prog.id).map(p => p.id);
         
-        const compras = compras_projeto
+        const compras = ext_compras_projeto
             .filter(cp => progProjectsIds.includes(cp.projeto_id))
             .reduce((acc, cp) => acc + (cp.valor_alocado || 0), 0);
             
-        const progTasksIds = tarefas_projeto.filter(t => progProjectsIds.includes(t.projeto_id)).map(t => t.id);
-        const esforco = tempo_tarefas
+        const progTasksIds = dim_tarefa.filter(t => progProjectsIds.includes(t.projeto_id)).map(t => t.id);
+        const esforco = fato_tarefa
             .filter(tt => progTasksIds.includes(tt.tarefa_id))
             .reduce((acc, tt) => acc + ((tt.horas_trabalhadas || 0) * HOUR_COST), 0);
 
@@ -102,9 +116,9 @@ export default function Overview() {
 
     // Gráfico Pizza (Distribuição do Estoque por Categoria do Material)
     const inventoryCategories = validEstoque.reduce((acc: any, est) => {
-        const mat = materiais_engenharia_eletronica.find(m => m.id === est.material_id);
+        const mat = dim_material.find(m => m.id === est.material_id);
         if (mat) {
-            const val = (est.quantidade || 0) * (mat.custo_estimado_usd || 0) * DOLAR_QUOTATION;
+            const val = (est.quantidade || 0) * (mat.custo_estimado || 0) * DOLAR_QUOTATION;
             const cat = mat.categoria || 'Outros';
             acc[cat] = (acc[cat] || 0) + val;
         }
@@ -121,7 +135,7 @@ export default function Overview() {
             category: key,
             value: inventoryCategories[key],
             quantity: validEstoque.filter(e => {
-                const mat = materiais_engenharia_eletronica.find(m => m.id === e.material_id);
+                const mat = dim_material.find(m => m.id === e.material_id);
                 return (mat?.categoria === key) || (!mat?.categoria && key === 'Outros');
             }).reduce((acc, e) => acc + (e.quantidade || 0), 0)
         };
@@ -133,26 +147,31 @@ export default function Overview() {
 
         // Agrupar por mes-ano para não ficar gigante
         validComprasProjeto.forEach(cp => {
-            const pedido = pedidos_compra.find(p => p.id === cp.pedido_compra_id);
-            if (pedido && pedido.data_emissao) {
-                // Pegar apenas "YYYY-MM"
-                const dateKey = pedido.data_emissao.substring(0, 7) + '-01'; 
-                if (dateKey >= chartStartDate && dateKey <= chartEndDate) {
-                    if (!dateMap[dateKey]) dateMap[dateKey] = { date: dateKey, compras: 0, horas: 0, total: 0 };
-                    dateMap[dateKey].compras += (cp.valor_alocado || 0);
-                    dateMap[dateKey].total += (cp.valor_alocado || 0);
+            const pedido = fato_compra.find(p => p.id === cp.pedido_compra_id);
+            if (pedido && pedido.data_pedido) {
+                const isoDate = dateIdToIso(pedido.data_pedido);
+                if (isoDate) {
+                    const dateKey = isoDate.substring(0, 7) + '-01'; 
+                    if (dateKey >= chartStartDate && dateKey <= chartEndDate) {
+                        if (!dateMap[dateKey]) dateMap[dateKey] = { date: dateKey, compras: 0, horas: 0, total: 0 };
+                        dateMap[dateKey].compras += (cp.valor_alocado || 0);
+                        dateMap[dateKey].total += (cp.valor_alocado || 0);
+                    }
                 }
             }
         });
 
         validTempoTarefas.forEach(tt => {
             if (tt.data) {
-                const dateKey = tt.data.substring(0, 7) + '-01';
-                if (dateKey >= chartStartDate && dateKey <= chartEndDate) {
-                    const cost = (tt.horas_trabalhadas || 0) * HOUR_COST;
-                    if (!dateMap[dateKey]) dateMap[dateKey] = { date: dateKey, compras: 0, horas: 0, total: 0 };
-                    dateMap[dateKey].horas += cost;
-                    dateMap[dateKey].total += cost;
+                const isoDate = dateIdToIso(tt.data);
+                if (isoDate) {
+                    const dateKey = isoDate.substring(0, 7) + '-01';
+                    if (dateKey >= chartStartDate && dateKey <= chartEndDate) {
+                        const cost = (tt.horas_trabalhadas || 0) * HOUR_COST;
+                        if (!dateMap[dateKey]) dateMap[dateKey] = { date: dateKey, compras: 0, horas: 0, total: 0 };
+                        dateMap[dateKey].horas += cost;
+                        dateMap[dateKey].total += cost;
+                    }
                 }
             }
         });
@@ -181,7 +200,7 @@ export default function Overview() {
                             onChange={(e) => setSelectedProgramId(e.target.value)}
                         >
                             <option value="all">Todos os Programas</option>
-                            {programas_empresa.map(prog => (
+                            {dim_programa.map(prog => (
                                 <option key={prog.id} value={prog.id || ''}>{prog.codigo_programa} - {prog.nome_programa}</option>
                             ))}
                         </select>

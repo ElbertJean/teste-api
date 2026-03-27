@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { pedidos_compra, fornecedores, programas_empresa, compras_projeto, projetos_programas } from '../data/mockData';
+import { fato_compra, dim_fornecedor, dim_programa, ext_compras_projeto, dim_projeto } from '../data/mockData';
 import { Search, ShoppingCart } from 'lucide-react';
 import clsx from 'clsx';
 
@@ -10,16 +10,23 @@ export default function Compras() {
 
     const formatCurrency = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 
+    const formatDateId = (dateId: number | null | undefined) => {
+        if (!dateId) return '-';
+        const s = String(dateId);
+        if (s.length !== 8) return s;
+        return `${s.substring(6, 8)}/${s.substring(4, 6)}/${s.substring(0, 4)}`;
+    };
+
     // Mapear Programas para Pedidos de Compra.
     // Um pedido pode estar atrelado a múltiplos projetos. Se algum desses projetos pertence ao programa, o pedido é incluído.
-    const filteredPedidos = pedidos_compra.filter(pc => {
+    const filteredPedidos = fato_compra.filter(pc => {
         // Encontrar os projetos vinculados a este pedido
-        const cpLinks = compras_projeto.filter(cp => cp.pedido_compra_id === pc.id);
+        const cpLinks = ext_compras_projeto.filter(cp => cp.pedido_compra_id === pc.id);
         const projectIds = cpLinks.map(cp => cp.projeto_id);
-        const projects = projetos_programas.filter(p => projectIds.includes(p.id!));
+        const projects = dim_projeto.filter(p => projectIds.includes(p.id!));
         const programIds = Array.from(new Set(projects.map(p => p.programa_id)));
 
-        const f = fornecedores.find(x => x.id === pc.fornecedor_id);
+        const f = dim_fornecedor.find(x => x.id === pc.fornecedor_id);
 
         const matchesSearch = (pc.numero_pedido || '').toLowerCase().includes(searchTerm.toLowerCase()) || 
                               (f?.razao_social || '').toLowerCase().includes(searchTerm.toLowerCase());
@@ -60,7 +67,7 @@ export default function Compras() {
                         onChange={(e) => setFilterProgram(e.target.value)}
                     >
                         <option value="all">Todos os Programas</option>
-                        {programas_empresa.map(p => (
+                        {dim_programa.map(p => (
                             <option key={p.id} value={p.id || ''}>{p.nome_programa}</option>
                         ))}
                     </select>
@@ -93,13 +100,13 @@ export default function Compras() {
                         </thead>
                         <tbody className="divide-y divide-gray-200">
                             {filteredPedidos.map(pc => {
-                                const f = fornecedores.find(x => x.id === pc.fornecedor_id);
+                                const f = dim_fornecedor.find(x => x.id === pc.fornecedor_id);
                                 return (
                                     <tr key={pc.id} className="hover:bg-gray-50 transition-colors">
                                         <td className="px-6 py-4 font-medium text-gray-900">{pc.numero_pedido}</td>
-                                        <td className="px-6 py-4 text-gray-600">{pc.data_emissao ? new Date(pc.data_emissao).toLocaleDateString('pt-BR') : '-'}</td>
+                                        <td className="px-6 py-4 text-gray-600">{formatDateId(pc.data_pedido)}</td>
                                         <td className="px-6 py-4 text-gray-600 truncate max-w-[200px]" title={f?.razao_social || ''}>{f?.razao_social || 'Desconhecido'}</td>
-                                        <td className="px-6 py-4 text-gray-600">{pc.condicao_pagamento}</td>
+                                        <td className="px-6 py-4 text-gray-600">N/A</td>
                                         <td className="px-6 py-4 text-right font-medium text-emerald-700">{formatCurrency(pc.valor_total || 0)}</td>
                                         <td className="px-6 py-4">
                                             <span className={clsx("inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium", pc.status === 'Emitido' ? "bg-blue-100 text-blue-800" : pc.status === 'Entregue' ? "bg-green-100 text-green-800" : "bg-gray-100 text-gray-800")}>{pc.status}</span>
